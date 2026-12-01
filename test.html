@@ -425,41 +425,43 @@ size: A4;
 margin: 14mm;
 }
 
-body {
+html, body {
 background: #fff !important;
 color: #111 !important;
 font-size: 11pt;
+min-height: 0 !important;
 }
 
-header,
-.beers-section,
+/* Nasconde logo, titolo, testo introduttivo, pulsante, birre e footer */
+.container > h1,
+.container > h2,
+.container > p,
 .print-button,
-.product-symbols,
-.product-price,
-.allergens,
-.product-image {
+.beers-section,
+footer {
 display: none !important;
 }
 
 .container {
-max-width: none;
-padding: 0;
+max-width: none !important;
+padding: 0 !important;
+margin: 0 !important;
 }
 
-h2.subtitle,
-.description,
 #menu {
-display: none !important;
-}
-
-.section {
-display: none !important;
-margin-bottom: 14px;
-break-inside: avoid;
-}
-
-.section.printable {
 display: block !important;
+padding: 0 !important;
+color: #111 !important;
+}
+
+/* Nasconde tutte le sezioni tranne quelle stampabili */
+#menu .section {
+display: none !important;
+}
+
+#menu .section.printable {
+display: block !important;
+margin-bottom: 14px;
 }
 
 .section-title {
@@ -468,6 +470,7 @@ border-bottom: 1px solid #111 !important;
 font-size: 15pt;
 margin-bottom: 8px;
 padding-bottom: 4px;
+cursor: default;
 }
 
 .section-title::before,
@@ -479,11 +482,13 @@ display: none !important;
 display: none !important;
 }
 
-.products-grid {
+/* Forza l'apertura delle sezioni anche se chiuse a schermo */
+.products-grid,
+.products-grid.hidden {
 display: block !important;
 max-height: none !important;
+overflow: visible !important;
 opacity: 1 !important;
-gap: 0;
 }
 
 .product {
@@ -493,10 +498,20 @@ box-shadow: none !important;
 border-radius: 0 !important;
 padding: 0 0 7px !important;
 margin-bottom: 7px;
+transform: none !important;
 break-inside: avoid;
 }
 
 .product::before {
+display: none !important;
+}
+
+/* Nasconde prezzi, allergeni, icone e foto */
+.product-symbols,
+.product-price,
+.price-label,
+.allergens,
+.product-image {
 display: none !important;
 }
 
@@ -516,6 +531,7 @@ font-size: 9.5pt;
 margin-bottom: 0;
 }
 }
+  
 </style>
 </head>
 <body>
